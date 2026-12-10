@@ -5,7 +5,6 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 class Settings(BaseSettings):
-    GROQ_API_KEY : str
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
@@ -13,6 +12,12 @@ class Settings(BaseSettings):
         extra='ignore'
     )
     
+    # GROQ_API_KEY : str
+    MONGODB_URI : str
+    DATABASE_NAME : str
+    DATABASE_TABLE : str
+    
+    
     
 settings = Settings()
-print(settings.GROQ_API_KEY)
+# print(settings.GROQ_API_KEY)
