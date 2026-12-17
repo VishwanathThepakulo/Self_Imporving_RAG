@@ -1,1 +1,16 @@
 2026-12-16 09:41:16,015 - __main__ - INFO - MongoDB connnection closed
+2026-12-17 05:54:56,714 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-17 05:54:56,733 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-17 05:55:14,804 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-17 06:02:49,776 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-17 06:03:16,621 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-17 06:05:41,051 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-17 06:05:45,624 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-17 06:08:19,473 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-17 06:08:24,446 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-17 06:11:40,001 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-17 06:11:43,951 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-17 06:13:41,000 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-17 06:16:38,282 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-17 06:16:43,460 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-17 06:54:57,688 - app.database.mongodb - INFO - MongoDB connnection closed

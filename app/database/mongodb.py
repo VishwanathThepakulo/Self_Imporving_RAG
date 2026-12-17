@@ -1,5 +1,5 @@
 from pymongo import AsyncMongoClient
-from pymongo.errors import ServerSelectionTimeoutError, PyMongoError
+from pymongo.errors import PyMongoError
 from app.config import settings
 import asyncio
 import logging
@@ -15,10 +15,25 @@ logger = logging.getLogger(__name__)
 
 
 class DataBaseConnection():
+    # def __init__(self):
+    #     self.client = AsyncMongoClient(settings.MONGODB_URI)
+    #     self.db = self.client[settings.DATABASE_NAME]
+    #     self.collection = self.client[settings.DATABASE_TABLE]
     def __init__(self):
-        self.client = AsyncMongoClient(settings.MONGODB_URI)
-        self.db = self.client[settings.DATABASE_NAME]
-        self.collection = self.client[settings.DATABASE_TABLE]
+
+        self.db_api_key = settings.MONGODB_URI
+        self.db_name = settings.DATABASE_NAME
+        self.db_table = settings.DATABASE_TABLE
+
+        self.client = AsyncMongoClient(self.db_api_key)
+
+        self.db = self.client[self.db_name]
+
+        self.collection = self.db[self.db_table]
+
+        print("Client:", type(self.client))
+        print("Database:", type(self.db))
+        print("Collection:", type(self.collection))
     
     
     async def check_mongodb_connection(self):
