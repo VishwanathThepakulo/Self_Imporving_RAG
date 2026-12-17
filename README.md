@@ -23,3 +23,37 @@ EvoRAG implementation tracker
 
 8. Production deployment
    Testing, Docker, monitoring and deployment.
+
+
+Phase 1: Database Integration
+Current phase
+
+1. MongoDB connection using AsyncMongoClient Done
+2. FastAPI Lifespan Done
+3. Dependency Injection Done
+4. Implement CRUD operations Next
+
+Phase 2: RAG Ingestion
+- PDF upload API
+- PDF text extraction
+- Document chunking
+- Generate embeddings
+- Store chunks and embeddings in MongoDB
+  
+  Phase 3: RAG Retrieval
+- Query embedding
+- Vector search
+- Hybrid search
+- Reranking
+  
+  Phase 4: RAG Generation
+- Context construction
+- LLM integration
+- Answer generation
+  
+  Phase 5: Self-Improvement
+- Evaluation agent
+- Retrieval quality evaluation
+- Query rewriting
+- Adaptive chunking
+- Feedback and learning
