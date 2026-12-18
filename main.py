@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends, Request, HTTPException
 from app.database.mongodb import DataBaseConnection
 from contextlib import asynccontextmanager
 from app.schemas.document import DocumentCreation, DocumentUpdate
+from app.api.routes.document import routs as documeny_router
 from bson import ObjectId
 
 @asynccontextmanager
@@ -20,6 +21,16 @@ app = FastAPI(
     version='1.0.0',
     lifespan=lifespan
 )
+
+
+app.include_router(
+    document_router,
+    prefix="/documents",
+    tags=["Documents"]
+)
+
+
+
 
 def get_collection(request: Request):
     return request.app.state.db.collection 
