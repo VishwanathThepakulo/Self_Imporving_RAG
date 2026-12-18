@@ -1,8 +1,8 @@
-from fastapi import FastAPI, Depends, Request
+from fastapi import FastAPI, Depends, Request, HTTPException
 from app.database.mongodb import DataBaseConnection
 from contextlib import asynccontextmanager
-from app.schemas.document import DocumentCreation
-
+from app.schemas.document import DocumentCreation, DocumentUpdate
+from bson import ObjectId
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -46,6 +46,53 @@ async def get_documents(
             doc["_id"] = str(doc["_id"])
     return result
 
+@app.patch("/update_document/{doc_id}")
+async def update_documents(
+    doc_id: str,
+    payload : DocumentUpdate,
+    collection = Depends(get_collection)
+    ):
+    if not ObjectId.is_valid(doc_id):
+            raise HTTPException(status_code=400, detail="Invalid document ID")
+    update_fields = payload.model_dump(
+        exclude={'source', 'chunk_index'},
+        exclude_unset=True
+    )
+    if not update_fields:
+        raise HTTPException(status_code=400, detail='no fields provided to update')
+    
+    result = await collection.update_one(
+        {"_id": ObjectId(doc_id)},
+        {'$set':update_fields}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail='document not found')
+    
+    return {
+            "matched_count": result.matched_count,
+            "modified_count": result.modified_count,  
+        }
+
+
+@app.delete("/delete_document/{doc_id}")
+async def delete_documents(
+    doc_id : str,
+    collection = Depends(get_collection)
+    ):
+    if not ObjectId.is_valid(doc_id):
+        raise HTTPException(status_code=400, detail='Invalid document ID')
+    
+    
+    result = await collection.delete_one({"_id": ObjectId(doc_id)})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return {
+        "deleted": True,
+        "doc_id": doc_id,
+        "deleted_count": result.deleted_count, 
+    }
+
 
 @app.get("/")
 async def root():
@@ -66,5 +113,5 @@ if __name__ == "__main__":
         'main:app',
         host='localhost',
         port=8500,
-        reload=True
+        # reload=True
     )

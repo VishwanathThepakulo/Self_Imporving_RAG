@@ -8,7 +8,11 @@ class DocumentCreation(BaseModel):
     chunk_index : int = 0
     
     
-    
+class DocumentUpdate(BaseModel):
+    content: Optional[str] = None
+    source: Optional[str] = None
+    metadata: Optional[Dict[str, Any]] = None
+    chunk_index: Optional[int] = None
     
     
 
