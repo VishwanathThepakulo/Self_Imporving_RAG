@@ -164,3 +164,195 @@
 2026-12-18 06:40:53,170 - app.database.mongodb - INFO - MongoDB connnection closed
 2026-12-18 06:40:57,679 - app.database.mongodb - INFO - MongoDB connected successfully
 2026-12-18 06:46:31,094 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-19 22:56:40,587 - fastapi - ERROR - Form data requires "python-multipart" to be installed. 
+You can install "python-multipart" with: 
+
+pip install python-multipart
+
+2026-12-19 23:01:33,415 - app.database.mongodb - ERROR - MongoDB connection failed
+Traceback (most recent call last):
+  File "D:\PythonLearning\Self_Imporving_RAG\app\database\mongodb.py", line 41, in check_mongodb_connection
+    await self.client.admin.command('ping')
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return await func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\database.py", line 945, in command
+    return await self._client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        inner, read_preference, session, command_name, None, False, is_run_command=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\mongo_client.py", line 2155, in _retryable_read
+    return await self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return await func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\mongo_client.py", line 2101, in _retry_internal
+    return await _ClientConnectionRetryable(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    ).run()
+    ^^^^^^^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\mongo_client.py", line 2931, in run
+    res = await self._read() if self._is_read else await self._write()
+          ^^^^^^^^^^^^^^^^^^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\mongo_client.py", line 3123, in _read
+    self._server = await self._get_server()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\mongo_client.py", line 3077, in _get_server
+    return await self._client._select_server(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\mongo_client.py", line 1966, in _select_server
+    server = await topology.select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\topology.py", line 305, in select_server
+    server = await self._select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\topology.py", line 279, in _select_server
+    servers = await self.select_servers(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\topology.py", line 196, in select_servers
+    server_descriptions = await self._select_servers_loop(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "D:\PythonLearning\Self_Imporving_RAG\.venv\Lib\site-packages\pymongo\asynchronous\topology.py", line 244, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+    ...<2 lines>...
+    )
+pymongo.errors.ServerSelectionTimeoutError: SSL handshake failed: ac-p68qbrp-shard-00-00.6wpv6wq.mongodb.net:27017: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1032) (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms),SSL handshake failed: ac-p68qbrp-shard-00-02.6wpv6wq.mongodb.net:27017: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1032) (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms),SSL handshake failed: ac-p68qbrp-shard-00-01.6wpv6wq.mongodb.net:27017: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1032) (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 30s, Topology Description: <TopologyDescription id: 6b26bf56bdd2ebd027b162d9, topology_type: ReplicaSetNoPrimary, servers: [<ServerDescription ('ac-p68qbrp-shard-00-00.6wpv6wq.mongodb.net', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('SSL handshake failed: ac-p68qbrp-shard-00-00.6wpv6wq.mongodb.net:27017: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1032) (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>, <ServerDescription ('ac-p68qbrp-shard-00-01.6wpv6wq.mongodb.net', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('SSL handshake failed: ac-p68qbrp-shard-00-01.6wpv6wq.mongodb.net:27017: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1032) (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>, <ServerDescription ('ac-p68qbrp-shard-00-02.6wpv6wq.mongodb.net', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('SSL handshake failed: ac-p68qbrp-shard-00-02.6wpv6wq.mongodb.net:27017: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1032) (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-12-19 23:01:33,429 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-19 23:05:02,701 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-19 23:18:52,018 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-19 23:19:03,470 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-19 23:19:25,555 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-19 23:19:25,792 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-19 23:19:26,111 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-19 23:19:26,351 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-19 23:19:26,669 - httpx2 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-19 23:19:26,692 - docling.datamodel.document - INFO - detected formats: [<InputFormat.PDF: 'pdf'>]
+2026-12-19 23:19:30,593 - docling.document_converter - INFO - Going to convert document batch...
+2026-12-19 23:19:30,595 - docling.document_converter - INFO - Initializing pipeline for StandardPdfPipeline with options hash b190a5d57860a48a9f72c0f01f360fd5
+2026-12-19 23:19:30,617 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:19:30,617 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:19:30,624 - docling.models.factories - INFO - Registered picture descriptions: ['picture_description_vlm_engine', 'vlm', 'api']
+2026-12-19 23:19:30,639 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:19:30,639 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:19:30,664 - docling.models.factories - INFO - Registered ocr engines: ['auto', 'easyocr', 'kserve_v2_ocr', 'nemotron-ocr', 'ocrmac', 'rapidocr', 'tesserocr', 'tesseract']
+2026-12-19 23:19:30,680 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:19:30,680 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:19:30,687 - docling.models.factories - INFO - Registered layout engines: ['layout_object_detection', 'docling_layout_default', 'docling_experimental_table_crops_layout']
+2026-12-19 23:19:30,689 - docling.models.inference_engines.object_detection.transformers_engine - INFO - Initializing Transformers object-detection engine
+2026-12-19 23:19:30,689 - docling.models.inference_engines.common.hf_vision_base - INFO - Downloading object-detection model from HuggingFace: docling-project/docling-layout-heron@main
+2026-12-19 23:19:30,689 - docling.models.utils.hf_model_download - INFO - Fetching model docling-project/docling-layout-heron (revision: main)...
+2026-12-19 23:19:30,915 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/docling-project/docling-layout-heron/revision/main "HTTP/1.1 200 OK"
+2026-12-19 23:19:30,940 - docling.models.utils.hf_model_download - INFO - Model docling-project/docling-layout-heron already cached at C:\Users\91801\.cache\huggingface\hub\models--docling-project--docling-layout-heron\snapshots\8f39ad3c0b4c58e9c2d2c84a38465abf757272d8
+2026-12-19 23:19:30,940 - docling.utils.accelerator_utils - INFO - Accelerator device: 'cpu'
+2026-12-19 23:19:38,771 - docling.models.inference_engines.object_detection.transformers_engine - INFO - Transformers engine ready (device=cpu, dtype=torch.float32)
+2026-12-19 23:19:38,788 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:19:38,788 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:19:38,797 - docling.models.factories - INFO - Registered table structure engines: ['docling_tableformer', 'docling_tableformer_v2', 'granite_vision_table']
+2026-12-19 23:19:38,797 - docling.models.utils.hf_model_download - INFO - Fetching model docling-project/docling-models (revision: v2.3.0)...
+2026-12-19 23:19:39,051 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/docling-project/docling-models/revision/v2.3.0 "HTTP/1.1 200 OK"
+2026-12-19 23:19:39,081 - docling.models.utils.hf_model_download - INFO - Model docling-project/docling-models already cached at C:\Users\91801\.cache\huggingface\hub\models--docling-project--docling-models\snapshots\fc0f2d45e2218ea24bce5045f58a389aed16dc23
+2026-12-19 23:19:39,120 - docling.utils.accelerator_utils - INFO - Accelerator device: 'cpu'
+2026-12-19 23:19:39,672 - docling.pipeline.base_pipeline - INFO - Processing document tmpw0pvud_b.pdf
+2026-12-19 23:19:47,219 - docling.document_converter - INFO - Finished converting document tmpw0pvud_b.pdf in 20.54 sec.
+2026-12-19 23:34:50,895 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-19 23:35:06,619 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-19 23:35:18,796 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-19 23:35:19,072 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-19 23:35:19,301 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-19 23:35:19,565 - httpx2 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-19 23:35:19,571 - docling.datamodel.document - ERROR - Failed to resolve input source 'C:\\Users\\91801\\AppData\\Local\\Temp\\tmpti2jugr5.pdf': [Errno 2] No such file or directory: 'C:\\Users\\91801\\AppData\\Local\\Temp\\tmpti2jugr5.pdf'
+2026-12-19 23:35:19,571 - docling.datamodel.document - INFO - detected formats: [<InputFormat.PDF: 'pdf'>]
+2026-12-19 23:35:19,572 - docling.document_converter - INFO - Going to convert document batch...
+2026-12-19 23:35:19,572 - docling.document_converter - WARNING - Input document tmpti2jugr5.pdf is not valid.
+2026-12-19 23:35:19,573 - docling.document_converter - INFO - Finished converting document tmpti2jugr5.pdf in 0.00 sec.
+2026-12-19 23:36:05,268 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-19 23:36:18,457 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-19 23:36:23,990 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-19 23:36:24,251 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-19 23:36:24,487 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-19 23:36:24,753 - httpx2 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-19 23:36:24,776 - docling.datamodel.document - INFO - detected formats: [<InputFormat.PDF: 'pdf'>]
+2026-12-19 23:36:24,914 - docling.document_converter - INFO - Going to convert document batch...
+2026-12-19 23:36:24,915 - docling.document_converter - INFO - Initializing pipeline for StandardPdfPipeline with options hash b2ca915cb68ab967a53629d35102c72a
+2026-12-19 23:36:24,937 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:36:24,937 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:36:24,945 - docling.models.factories - INFO - Registered picture descriptions: ['picture_description_vlm_engine', 'vlm', 'api']
+2026-12-19 23:36:24,968 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:36:24,969 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:36:24,998 - docling.models.factories - INFO - Registered ocr engines: ['auto', 'easyocr', 'kserve_v2_ocr', 'nemotron-ocr', 'ocrmac', 'rapidocr', 'tesserocr', 'tesseract']
+2026-12-19 23:36:25,018 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:36:25,018 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:36:25,032 - docling.models.factories - INFO - Registered layout engines: ['layout_object_detection', 'docling_layout_default', 'docling_experimental_table_crops_layout']
+2026-12-19 23:36:25,037 - docling.models.inference_engines.object_detection.transformers_engine - INFO - Initializing Transformers object-detection engine
+2026-12-19 23:36:25,037 - docling.models.inference_engines.common.hf_vision_base - INFO - Downloading object-detection model from HuggingFace: docling-project/docling-layout-heron@main
+2026-12-19 23:36:25,037 - docling.models.utils.hf_model_download - INFO - Fetching model docling-project/docling-layout-heron (revision: main)...
+2026-12-19 23:36:25,286 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/docling-project/docling-layout-heron/revision/main "HTTP/1.1 200 OK"
+2026-12-19 23:36:25,295 - docling.models.utils.hf_model_download - INFO - Model docling-project/docling-layout-heron already cached at C:\Users\91801\.cache\huggingface\hub\models--docling-project--docling-layout-heron\snapshots\8f39ad3c0b4c58e9c2d2c84a38465abf757272d8
+2026-12-19 23:36:25,295 - docling.utils.accelerator_utils - INFO - Accelerator device: 'cpu'
+2026-12-19 23:36:28,585 - docling.models.inference_engines.object_detection.transformers_engine - INFO - Transformers engine ready (device=cpu, dtype=torch.float32)
+2026-12-19 23:36:28,602 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:36:28,602 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:36:28,611 - docling.models.factories - INFO - Registered table structure engines: ['docling_tableformer', 'docling_tableformer_v2', 'granite_vision_table']
+2026-12-19 23:36:28,612 - docling.models.utils.hf_model_download - INFO - Fetching model docling-project/docling-models (revision: v2.3.0)...
+2026-12-19 23:36:28,840 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/docling-project/docling-models/revision/v2.3.0 "HTTP/1.1 200 OK"
+2026-12-19 23:36:28,848 - docling.models.utils.hf_model_download - INFO - Model docling-project/docling-models already cached at C:\Users\91801\.cache\huggingface\hub\models--docling-project--docling-models\snapshots\fc0f2d45e2218ea24bce5045f58a389aed16dc23
+2026-12-19 23:36:28,874 - docling.utils.accelerator_utils - INFO - Accelerator device: 'cpu'
+2026-12-19 23:36:29,181 - docling.pipeline.base_pipeline - INFO - Processing document tmpxtdhp0j1.pdf
+2026-12-19 23:36:37,399 - docling.document_converter - INFO - Finished converting document tmpxtdhp0j1.pdf in 12.64 sec.
+2026-12-19 23:40:45,592 - app.database.mongodb - INFO - MongoDB connnection closed
+2026-12-19 23:41:04,302 - app.database.mongodb - INFO - MongoDB connected successfully
+2026-12-19 23:41:07,482 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-19 23:41:07,731 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-19 23:41:07,966 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-19 23:41:08,221 - httpx2 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-19 23:41:08,240 - docling.datamodel.document - INFO - detected formats: [<InputFormat.PDF: 'pdf'>]
+2026-12-19 23:41:08,363 - docling.document_converter - INFO - Going to convert document batch...
+2026-12-19 23:41:08,363 - docling.document_converter - INFO - Initializing pipeline for StandardPdfPipeline with options hash c0574e73d50aa9933d0cf57f7d293a26
+2026-12-19 23:41:08,383 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:41:08,383 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:41:08,395 - docling.models.factories - INFO - Registered picture descriptions: ['picture_description_vlm_engine', 'vlm', 'api']
+2026-12-19 23:41:08,412 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:41:08,412 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:41:08,440 - docling.models.factories - INFO - Registered ocr engines: ['auto', 'easyocr', 'kserve_v2_ocr', 'nemotron-ocr', 'ocrmac', 'rapidocr', 'tesserocr', 'tesseract']
+2026-12-19 23:41:08,456 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:41:08,456 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:41:08,462 - docling.models.factories - INFO - Registered layout engines: ['layout_object_detection', 'docling_layout_default', 'docling_experimental_table_crops_layout']
+2026-12-19 23:41:08,465 - docling.models.inference_engines.object_detection.transformers_engine - INFO - Initializing Transformers object-detection engine
+2026-12-19 23:41:08,465 - docling.models.inference_engines.common.hf_vision_base - INFO - Downloading object-detection model from HuggingFace: docling-project/docling-layout-heron@main
+2026-12-19 23:41:08,465 - docling.models.utils.hf_model_download - INFO - Fetching model docling-project/docling-layout-heron (revision: main)...
+2026-12-19 23:41:08,690 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/docling-project/docling-layout-heron/revision/main "HTTP/1.1 200 OK"
+2026-12-19 23:41:08,703 - docling.models.utils.hf_model_download - INFO - Model docling-project/docling-layout-heron already cached at C:\Users\91801\.cache\huggingface\hub\models--docling-project--docling-layout-heron\snapshots\8f39ad3c0b4c58e9c2d2c84a38465abf757272d8
+2026-12-19 23:41:08,704 - docling.utils.accelerator_utils - INFO - Accelerator device: 'cpu'
+2026-12-19 23:41:11,968 - docling.models.inference_engines.object_detection.transformers_engine - INFO - Transformers engine ready (device=cpu, dtype=torch.float32)
+2026-12-19 23:41:11,993 - docling.models.factories.base_factory - WARNING - The plugin langchain_docling will not be loaded because Docling is being executed with allow_external_plugins=false.
+2026-12-19 23:41:11,993 - docling.models.factories.base_factory - INFO - Loading plugin 'docling_defaults'
+2026-12-19 23:41:12,001 - docling.models.factories - INFO - Registered table structure engines: ['docling_tableformer', 'docling_tableformer_v2', 'granite_vision_table']
+2026-12-19 23:41:12,001 - docling.models.utils.hf_model_download - INFO - Fetching model docling-project/docling-models (revision: v2.3.0)...
+2026-12-19 23:41:12,240 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/docling-project/docling-models/revision/v2.3.0 "HTTP/1.1 200 OK"
+2026-12-19 23:41:12,253 - docling.models.utils.hf_model_download - INFO - Model docling-project/docling-models already cached at C:\Users\91801\.cache\huggingface\hub\models--docling-project--docling-models\snapshots\fc0f2d45e2218ea24bce5045f58a389aed16dc23
+2026-12-19 23:41:12,284 - docling.utils.accelerator_utils - INFO - Accelerator device: 'cpu'
+2026-12-19 23:41:12,606 - docling.pipeline.base_pipeline - INFO - Processing document tmpyy6b42k8.pdf
+2026-12-19 23:41:20,240 - docling.document_converter - INFO - Finished converting document tmpyy6b42k8.pdf in 12.02 sec.
+2026-12-19 23:43:33,242 - app.database.mongodb - INFO - MongoDB connnection closed

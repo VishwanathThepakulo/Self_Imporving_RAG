@@ -5,6 +5,10 @@ from docling.datamodel.pipeline_options import PdfPipelineOptions
 from docling.document_converter import DocumentConverter, PdfFormatOption
 from langchain_docling.loader import DoclingLoader
 from pathlib import Path
+from fastapi import UploadFile
+import tempfile
+import os
+
 
 pipeline_options = PdfPipelineOptions()
 pipeline_options.do_ocr = False
@@ -15,21 +19,37 @@ converter = DocumentConverter(
     }
 )
 class DocumentService:
-    async def upload_pdf(self,file:str):
-        path = Path(file)
-        loader = DoclingLoader(file_path=str(path), converter=converter)
-        document = loader.load()
-        return {
-            'content':document[0].page_content,
-            'file_size':len(document),
-            'message':'PDF uploaded successfully'
-        }
+    async def upload_pdf(self,file:UploadFile):
+        try:
+            with tempfile.NamedTemporaryFile(
+                suffix=".pdf",
+                delete=False
+            ) as temp_file:
+
+                content = await file.read()
+                temp_file.write(content)
+                temp_path = temp_file.name
+
+            path = Path(temp_path)
+            loader = DoclingLoader(file_path=str(path), converter=converter)
+            document = loader.load()
+            extract_text = '\n'.join(
+                doc.page_content for doc in document
+            )
+            return {
+                'content':extract_text,
+                'file_size':len(content),
+                'message':'PDF uploaded successfully'
+            }
+        finally:
+            if os.path.exists(temp_path):
+                os.remove(temp_path)
         
 
-up_pdf = input("enter pdf path : ").strip().strip('"').strip("'")
-doc_service = DocumentService()     
-result = asyncio.run(doc_service.upload_pdf(up_pdf))
-print(result)
+# up_pdf = input("enter pdf path : ").strip().strip('"').strip("'")
+# doc_service = DocumentService()     
+# result = asyncio.run(doc_service.upload_pdf(up_pdf))
+# print(result)
 
 
 
