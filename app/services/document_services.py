@@ -8,6 +8,7 @@ from pathlib import Path
 from fastapi import UploadFile
 import tempfile
 import os
+from app.services.document_chunking import DocumentChunking
 
 
 pipeline_options = PdfPipelineOptions()
@@ -36,10 +37,14 @@ class DocumentService:
             extract_text = '\n'.join(
                 doc.page_content for doc in document
             )
+            doc_chunk = DocumentChunking()
+            chunked_docs = doc_chunk.doc_chunk(document)
+            
             return {
                 'content':extract_text,
                 'file_size':len(content),
-                'message':'PDF uploaded successfully'
+                'message':'PDF uploaded successfully', 
+                'chunked_docs' : chunked_docs[0]
             }
         finally:
             if os.path.exists(temp_path):
